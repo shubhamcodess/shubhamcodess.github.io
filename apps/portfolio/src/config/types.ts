@@ -411,6 +411,8 @@ export interface SiteConfig {
     readonly title: string
     readonly lead: string
     readonly email: `${string}@${string}`
+    /** The words on the mail button; the address itself is what screen readers hear. */
+    readonly mailLabel: string
     readonly findLabel: string
     /** A quiet link under the profiles to /me, for whoever wants to know the person too. */
     readonly offClock: string

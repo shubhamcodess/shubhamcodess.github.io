@@ -213,3 +213,27 @@
     transform: translateX(3px);
   }
 }
+
+/* The mail action as a compact pill: two words, not the whole address. */
+.contact__mail {
+  width: fit-content;
+  margin-top: var(--space-2);
+  padding: 0 var(--space-5) 0 var(--space-4);
+  border: var(--hairline) solid var(--line);
+  border-radius: var(--radius-pill);
+  font-size: var(--text-md);
+  font-weight: var(--weight-heading);
+  letter-spacing: 0;
+  transition: border-color var(--duration-fast) linear, background-color var(--duration-fast) linear;
+}
+
+.contact__mail span {
+  background: none;
+}
+
+@media (hover: hover) {
+  .contact__mail:hover {
+    border-color: var(--ink-muted);
+    background: color-mix(in srgb, var(--ink) 6%, transparent);
+  }
+}

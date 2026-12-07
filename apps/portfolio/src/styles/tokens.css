@@ -150,7 +150,7 @@
   --record-name-size: clamp(4rem, 2rem + 9vw, 9rem);
 
   /* Component: contact */
-  --contact-title-size: clamp(2.75rem, 1.5rem + 6vw, 6rem);
+  --contact-title-size: clamp(2rem, 1.3rem + 2.8vw, 3.25rem);
   --contact-mail-size: clamp(1rem, 0.6rem + 2.2vw, 1.5rem);
   --contact-list-width: 28rem;
 

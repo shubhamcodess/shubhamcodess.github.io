@@ -20,9 +20,10 @@ export function ContactSection() {
             {contact.title}
           </h2>
           <p className="contact__lead">{contact.lead}</p>
-          <a className="contact__mail" href={`mailto:${contact.email}`}>
-            <Icon name="mail" size={20} />
-            <span>{contact.email}</span>
+          <a className="contact__mail" href={`mailto:${contact.email}`} aria-label={`${contact.mailLabel}: ${contact.email}`}>
+            <Icon name="mail" size={18} />
+            <span>{contact.mailLabel}</span>
+            <Icon name="arrowUpRight" size={14} />
           </a>
           <p className="eyebrow contact__find">{contact.findLabel}</p>
           <ul className="contact__list">
