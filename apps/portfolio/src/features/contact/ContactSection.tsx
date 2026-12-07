@@ -6,8 +6,8 @@ import { Reveal } from '../../ui/Reveal'
 import { Badge } from './Badge'
 import './contact.css'
 
-/** The address itself, always shown; a click copies it, for anyone without a mail app set up. */
-function CopyAddress({ email, copied, copyLabel }: { readonly email: string; readonly copied: string; readonly copyLabel: string }) {
+/** A button that copies the address, for anyone without a mail app set up, and says so for a moment. */
+function CopyButton({ email, label, copied }: { readonly email: string; readonly label: string; readonly copied: string }) {
   const [done, setDone] = useState(false)
   useEffect(() => {
     if (!done) return
@@ -23,12 +23,9 @@ function CopyAddress({ email, copied, copyLabel }: { readonly email: string; rea
     }
   }
   return (
-    <button type="button" className="contact__address" onClick={copy} aria-label={`${copyLabel}: ${email}`}>
-      <span>{email}</span>
-      <Icon name={done ? 'check' : 'copy'} size={14} />
-      <span className="contact__copied" aria-live="polite">
-        {done ? copied : ''}
-      </span>
+    <button type="button" className="contact__button" onClick={copy} aria-label={`${label}: ${email}`}>
+      <Icon name={done ? 'check' : 'copy'} size={16} />
+      <span aria-live="polite">{done ? copied : label}</span>
     </button>
   )
 }
@@ -47,13 +44,14 @@ export function ContactSection() {
             {contact.title}
           </h2>
           <p className="contact__lead">{contact.lead}</p>
+          {/* The address, in full, then the two things to do with it. */}
+          <p className="contact__address">{contact.email}</p>
           <div className="contact__actions">
-            <a className="contact__mail" href={`mailto:${contact.email}`}>
-              <Icon name="mail" size={18} />
+            <CopyButton email={contact.email} label={contact.copyLabel} copied={contact.copied} />
+            <a className="contact__button" href={`mailto:${contact.email}`}>
+              <Icon name="mail" size={16} />
               <span>{contact.mailLabel}</span>
-              <Icon name="arrowUpRight" size={14} />
             </a>
-            <CopyAddress email={contact.email} copied={contact.copied} copyLabel={contact.copyLabel} />
           </div>
           <p className="eyebrow contact__find">{contact.findLabel}</p>
           <ul className="contact__list">
