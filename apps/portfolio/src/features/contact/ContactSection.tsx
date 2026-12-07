@@ -23,9 +23,11 @@ function CopyButton({ email, label, copied }: { readonly email: string; readonly
     }
   }
   return (
-    <button type="button" className="contact__button" onClick={copy} aria-label={`${label}: ${email}`}>
-      <Icon name={done ? 'check' : 'copy'} size={16} />
-      <span aria-live="polite">{done ? copied : label}</span>
+    <button type="button" className="contact__button" onClick={copy} aria-label={done ? copied : `${label}: ${email}`} data-done={done || undefined}>
+      <Icon name={done ? 'check' : 'copy'} size={15} />
+      <span className="visually-hidden" aria-live="polite">
+        {done ? copied : ''}
+      </span>
     </button>
   )
 }
@@ -45,12 +47,11 @@ export function ContactSection() {
           </h2>
           <p className="contact__lead">{contact.lead}</p>
           {/* The address, in full, then the two things to do with it. */}
-          <p className="contact__address">{contact.email}</p>
           <div className="contact__actions">
+            <span className="contact__address">{contact.email}</span>
             <CopyButton email={contact.email} label={contact.copyLabel} copied={contact.copied} />
-            <a className="contact__button" href={`mailto:${contact.email}`}>
-              <Icon name="mail" size={16} />
-              <span>{contact.mailLabel}</span>
+            <a className="contact__button" href={`mailto:${contact.email}`} aria-label={contact.mailLabel}>
+              <Icon name="mail" size={15} />
             </a>
           </div>
           <p className="eyebrow contact__find">{contact.findLabel}</p>
