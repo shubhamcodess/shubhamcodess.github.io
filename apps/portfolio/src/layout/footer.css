@@ -1,58 +1,138 @@
-/* Phones: copyright and the switches on one row, the index beneath. Wide screens: all on one row. */
+/*
+ * The footer, on the backplate under every page: who and where (with the time there), the pages in two short
+ * groups and the profiles, then a base row with the small print, the switches and back to the top.
+ */
 .site-footer {
   --ink: var(--night-ink);
   --ink-muted: var(--night-ink-muted);
   --focus-ring: var(--night-ink);
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  grid-template-areas:
-    'owner toggles'
-    'links links';
-  align-items: center;
-  gap: 0 var(--space-5);
-  padding-block: var(--space-3);
+  padding-block: var(--space-7) var(--space-4);
   color: var(--night-ink-muted);
   font-size: var(--text-sm);
 }
 
-.site-footer__owner {
-  grid-area: owner;
+.site-footer__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) repeat(3, minmax(0, 1fr));
+  gap: var(--space-6);
+  padding-bottom: var(--space-6);
 }
 
-.site-footer__links {
-  grid-area: links;
+.site-footer__who {
+  display: grid;
+  align-content: start;
+  gap: var(--space-3);
+  max-width: 22rem;
+}
+
+.site-footer__name {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  color: var(--night-ink);
+  font-weight: var(--weight-heading);
+}
+
+.site-footer__name svg {
+  width: 1.6rem;
+  height: 1.6rem;
+  fill: currentColor;
+}
+
+.site-footer__role {
+  line-height: var(--leading-body);
+}
+
+.site-footer__status {
   display: flex;
   flex-wrap: wrap;
-  gap: 0 var(--space-5);
+  gap: var(--space-1) var(--space-4);
+  font: var(--weight-body) var(--text-xs) / 1.4 var(--font-mono);
+  letter-spacing: 0.04em;
 }
 
-.site-footer__links a {
+.site-footer__status time {
+  color: var(--night-ink);
+}
+
+.site-footer__col h2 {
+  margin-bottom: var(--space-3);
+  font: var(--weight-body) var(--text-xs) / 1 var(--font-mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--night-ink-muted) 70%, transparent);
+}
+
+.site-footer__col ul {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-footer__col a,
+.site-footer__top {
   display: inline-flex;
   align-items: center;
-  min-height: var(--target-min);
+  gap: var(--space-2);
+  min-height: 2.25rem;
   transition: color var(--duration-fast) linear;
 }
 
-.site-footer__toggles {
-  grid-area: toggles;
+.site-footer__base {
   display: flex;
-  gap: var(--space-1);
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3) var(--space-5);
+  padding-top: var(--space-4);
+  border-top: var(--hairline) solid var(--night-line);
+  font-size: var(--text-xs);
+}
+
+.site-footer__tools {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.site-footer__top {
+  padding-left: var(--space-3);
+  border-left: var(--hairline) solid var(--night-line);
 }
 
 @media (hover: hover) {
-  .site-footer__links a:hover {
+  .site-footer__col a:hover,
+  .site-footer__top:hover {
     color: var(--night-ink);
   }
 }
 
-@media (min-width: 900px) {
-  .site-footer {
-    grid-template-columns: minmax(0, 1fr) auto auto;
-    grid-template-areas: 'owner links toggles';
+/* Tablets: the who block across the top, the three groups beneath it. */
+@media (max-width: 899px) {
+  .site-footer__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
-  .site-footer__toggles {
-    padding-left: var(--space-4);
-    border-left: var(--hairline) solid var(--night-line);
+  .site-footer__who {
+    grid-column: 1 / -1;
+    max-width: none;
+  }
+}
+
+/* Phones: two groups side by side, the profiles under them. */
+@media (max-width: 599px) {
+  .site-footer {
+    padding-block: var(--space-6) var(--space-4);
+  }
+
+  .site-footer__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-5);
+  }
+
+  .site-footer__base {
+    flex-direction: column-reverse;
+    align-items: flex-start;
   }
 }

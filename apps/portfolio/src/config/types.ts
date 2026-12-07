@@ -351,6 +351,16 @@ export interface SiteConfig {
     }
   }
   /** The About page: the book, its controls and the links under it. */
+  /** The footer under every page: who and where, the pages in two groups, the profiles, the small print. */
+  readonly footer: {
+    readonly about: string
+    readonly place: string
+    readonly work: string
+    readonly read: string
+    readonly elsewhere: string
+    readonly colophon: string
+    readonly top: string
+  }
   readonly about: {
     readonly kicker: string
     readonly title: string

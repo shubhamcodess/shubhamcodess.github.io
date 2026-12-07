@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Prototype 40 · Footer</title>
+<style>
+  /* Prototype 40: a portfolio footer that signs off, not just an index. Site tokens (signature palette, night). */
+  :root {
+    --bg: #030409; --ink: #e8ebf2; --muted: #939aa9; --faint: #5d6475; --line: #1e2331; --accent: #8fb4ff; --warm: #f2a24e;
+    --sans: 'Geist', 'Geist Variable', system-ui, sans-serif; --mono: 'Geist Mono', ui-monospace, Menlo, monospace;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--muted); font: 15px/1.5 var(--sans); }
+  .panel { height: 46vh; margin: 16px; border-radius: 28px; background: #f3ede1; }
+  a { color: inherit; text-decoration: none; }
+
+  .foot { max-width: 1200px; margin: 0 auto; padding: 56px 32px 28px; }
+
+  /* 1. The sign-off: one line that invites, the mail as the action. */
+  .foot__lead { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 24px; padding-bottom: 48px; border-bottom: 1px solid var(--line); }
+  .foot__kicker { margin: 0 0 12px; font: 500 12px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--faint); }
+  .foot__line { margin: 0; max-width: 16ch; font-size: clamp(32px, 5vw, 56px); font-weight: 600; line-height: 1.02; letter-spacing: -.035em; color: var(--ink); }
+  .foot__line em { font-style: normal; color: var(--accent); }
+  .foot__mail { display: inline-flex; align-items: center; gap: 12px; padding: 14px 20px; border: 1px solid var(--line); border-radius: 999px; color: var(--ink); font-size: 15px; transition: border-color .2s, background .2s; }
+  .foot__mail:hover { border-color: #3a4256; background: #0b0e16; }
+  .foot__mail span { font-family: var(--mono); font-size: 13px; color: var(--muted); }
+
+  /* 2. Who, where, now, then the index in three short columns. */
+  .foot__grid { display: grid; grid-template-columns: 1.4fr repeat(3, 1fr); gap: 32px; padding: 40px 0; }
+  .foot__who { display: grid; gap: 14px; align-content: start; }
+  .foot__name { display: flex; align-items: center; gap: 12px; color: var(--ink); font-weight: 600; }
+  .foot__name svg { width: 28px; height: 28px; fill: var(--ink); }
+  .foot__role { margin: 0; }
+  .foot__status { display: flex; flex-wrap: wrap; gap: 8px 16px; margin: 0; font: 12px/1 var(--mono); color: var(--faint); }
+  .foot__status b { font-weight: 400; color: var(--muted); }
+  .foot__dot { display: inline-block; width: 7px; height: 7px; margin-right: 8px; border-radius: 50%; background: #4ade80; box-shadow: 0 0 0 3px rgb(74 222 128 / .15); }
+  .foot__col h3 { margin: 4px 0 14px; font: 500 11px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--faint); }
+  .foot__col ul { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+  .foot__col a { transition: color .15s; }
+  .foot__col a:hover { color: var(--ink); }
+  .foot__col a .arrow { opacity: .5; font-size: 12px; }
+
+  /* 3. The small print, the switches and back to top. */
+  .foot__base { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding-top: 22px; border-top: 1px solid var(--line); font-size: 13px; color: var(--faint); }
+  .foot__base p { margin: 0; }
+  .foot__tools { display: flex; align-items: center; gap: 6px; }
+  .foot__tools button, .foot__tools a { display: grid; place-items: center; height: 36px; min-width: 36px; padding: 0 12px; border: 1px solid var(--line); border-radius: 999px; background: none; color: var(--muted); font: inherit; cursor: pointer; }
+  .foot__tools svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 1.6; }
+
+  @media (max-width: 760px) {
+    .foot { padding: 40px 20px 24px; }
+    .foot__grid { grid-template-columns: 1fr 1fr; }
+    .foot__who { grid-column: 1 / -1; }
+  }
+</style>
+</head>
+<body>
+<div class="panel" aria-hidden="true"></div>
+
+<footer class="foot">
+  <div class="foot__lead">
+    <div>
+      <p class="foot__kicker">Say hello</p>
+      <p class="foot__line">Have an idea worth <em>building</em>?</p>
+    </div>
+    <a class="foot__mail" href="mailto:prakashshubham36@gmail.com">prakashshubham36@gmail.com <span>↗</span></a>
+  </div>
+
+  <div class="foot__grid">
+    <div class="foot__who">
+      <p class="foot__name">
+        <svg viewBox="190 150 620 700" aria-hidden="true"><path fill-rule="evenodd" d="M500 170 213 334 213 435 513 610 513 747 498 754 278 628 277 563 213 525 213 665 500 830 578 785 577 573 278 399 277 372 500 244 722 372 721 394 556 491 621 528 786 430 786 334ZM500 306 379 383 500 460 621 383Z"/></svg>
+        Shubham Prakash
+      </p>
+      <p class="foot__role">Cloud Full Stack Developer at IBM. Building tools for AI agents on the side.</p>
+      <p class="foot__status">
+        <span><span class="foot__dot"></span><b>Bengaluru, India</b></span>
+        <span><b id="clock">--:--</b> IST</span>
+      </p>
+    </div>
+    <nav class="foot__col" aria-label="Work">
+      <h3>Work</h3>
+      <ul><li><a href="#">Builds</a></li><li><a href="#">Experience</a></li><li><a href="#">Credentials</a></li></ul>
+    </nav>
+    <nav class="foot__col" aria-label="Read">
+      <h3>Read</h3>
+      <ul><li><a href="#">Writing</a></li><li><a href="#">Research</a></li><li><a href="#">About · the book</a></li></ul>
+    </nav>
+    <nav class="foot__col" aria-label="Elsewhere">
+      <h3>Elsewhere</h3>
+      <ul>
+        <li><a href="https://github.com/shubhamcodess">GitHub <span class="arrow">↗</span></a></li>
+        <li><a href="https://www.linkedin.com/in/shubham-prakash-dev/">LinkedIn <span class="arrow">↗</span></a></li>
+        <li><a href="https://www.producthunt.com/@shubhamcodess">Product Hunt <span class="arrow">↗</span></a></li>
+        <li><a href="https://theshubhamprakash.substack.com/">Substack <span class="arrow">↗</span></a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <div class="foot__base">
+    <p>© 2026 Shubham Prakash · Built with Vite and React, set in Geist.</p>
+    <div class="foot__tools">
+      <button type="button" aria-label="Sound"><svg viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m17 9 4 6m0-6-4 6"/></svg></button>
+      <button type="button" aria-label="Theme"><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg></button>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const tick = () => (document.getElementById('clock').textContent = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Kolkata' }).format(new Date()))
+  tick(); setInterval(tick, 15000)
+</script>
+</body>
+</html>

@@ -355,3 +355,7 @@ Everything uses `--ease-out`, the duration tokens and `--stagger`. Entrances pla
 ## Not decided yet
 
 Don't build these until they are: an About section, the Labs site, the recordings for each build, scroll transitions between panels, and nothing else pending here.
+
+## Footer
+
+On the backplate under every page. Contact is not repeated here: it is its own section on home. Three layers: who (the SP mark and name, linking home; the role in a line; Bengaluru, India and the time there in IST, kept to the minute), then the pages in two short groups, Work (Builds, Experience, Credentials) and Read (Writing, Research, About), and Elsewhere (the profiles, each with its mark); then a base row over a hairline: © year, name, "Built with Vite and React, set in Geist.", the sound and theme switches, and Back to top. Four columns on wide screens, the who block across the top on tablets, two columns on phones. Built from prototype 40.

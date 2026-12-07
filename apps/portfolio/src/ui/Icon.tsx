@@ -4,6 +4,7 @@ const paths = {
   arrowRight: ['M5 12h14', 'm12 5 7 7-7 7'],
   arrowLeft: ['M19 12H5', 'm12 19-7-7 7-7'],
   arrowDown: ['M12 5v14', 'm19 12-7 7-7-7'],
+  arrowUp: ['M12 19V5', 'm5 12 7-7 7 7'],
   chevronDown: ['m6 9 6 6 6-6'],
   close: ['M18 6 6 18', 'm6 6 12 12'],
   github: [
