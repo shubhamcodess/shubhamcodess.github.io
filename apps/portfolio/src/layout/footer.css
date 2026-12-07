@@ -175,8 +175,34 @@
     gap: var(--space-5);
   }
 
+  /* Phones: the name on the left, the three controls on the right, one row; Back to top keeps only its arrow. */
   .site-footer__base {
-    flex-direction: column-reverse;
-    align-items: flex-start;
+    flex-wrap: nowrap;
+    gap: var(--space-3);
+  }
+
+  .site-footer__base p {
+    min-width: 0;
+  }
+
+  .site-footer__tools {
+    flex: none;
+    gap: 0;
+  }
+
+  .site-footer__top {
+    justify-content: center;
+    min-width: var(--target-min);
+    padding-left: 0;
+    margin-left: var(--space-1);
+  }
+
+  .site-footer__top-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
 }

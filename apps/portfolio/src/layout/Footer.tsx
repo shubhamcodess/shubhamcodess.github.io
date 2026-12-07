@@ -56,8 +56,9 @@ export function Footer() {
         </p>
         <div className="site-footer__tools">
           <Toggles />
-          <a className="site-footer__top" href="#main">
-            {footer.top} <Icon name="arrowUp" size={14} />
+          <a className="site-footer__top" href="#main" aria-label={footer.top}>
+            <span className="site-footer__top-label">{footer.top}</span>
+            <Icon name="arrowUp" size={14} />
           </a>
         </div>
       </div>
