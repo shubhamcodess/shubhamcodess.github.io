@@ -226,9 +226,9 @@
   min-height: var(--target-min);
   margin-right: var(--space-1);
   color: var(--ink);
-  font: var(--weight-body) var(--text-md) / 1.4 var(--font-mono);
-  /* A little air between the mono letters, so the address reads as a word, not a block. */
-  letter-spacing: 0.08em;
+  /* The site's sans at the contact size, as the address always was: clean and even. */
+  font: var(--weight-body) var(--contact-mail-size) / 1.3 var(--font-sans);
+  letter-spacing: -0.01em;
   overflow-wrap: anywhere;
 }
 
