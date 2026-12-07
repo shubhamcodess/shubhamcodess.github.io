@@ -214,13 +214,13 @@
 }
 
 .contact__button {
-  display: inline-grid;
-  place-items: center;
-  width: 2.25rem;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 2.25rem;
   height: 2.25rem;
-  padding: 0;
-  border: var(--hairline) solid var(--line);
-  border-radius: 50%;
+  padding: 0 var(--space-1);
+  border: 0;
   background: none;
   color: var(--ink-muted);
   cursor: pointer;
@@ -232,14 +232,21 @@
 
 .contact__button[data-done] {
   color: var(--ink);
-  border-color: var(--ink-muted);
+}
+
+/* After a copy, a short note beside the icon says so, then goes. */
+.contact__copied {
+  font: var(--weight-body) var(--text-xs) / 1 var(--font-mono);
+  letter-spacing: 0.06em;
+}
+
+.contact__copied:empty {
+  display: none;
 }
 
 @media (hover: hover) {
   .contact__button:hover {
     color: var(--ink);
-    border-color: var(--ink-muted);
-    background: color-mix(in srgb, var(--ink) 6%, transparent);
   }
 }
 

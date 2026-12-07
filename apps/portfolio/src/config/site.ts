@@ -281,7 +281,7 @@ export const site = {
     lead: 'Mail gets my attention quickest.',
     mailLabel: 'Send an email',
     copyLabel: 'Copy',
-    copied: 'Copied',
+    copied: 'Email copied',
     email: 'prakashshubham36@gmail.com',
     findLabel: 'Find me here',
     offClock: 'About me',

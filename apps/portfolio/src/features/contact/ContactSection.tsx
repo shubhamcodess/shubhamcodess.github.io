@@ -25,7 +25,7 @@ function CopyButton({ email, label, copied }: { readonly email: string; readonly
   return (
     <button type="button" className="contact__button" onClick={copy} aria-label={done ? copied : `${label}: ${email}`} data-done={done || undefined}>
       <Icon name={done ? 'check' : 'copy'} size={15} />
-      <span className="visually-hidden" aria-live="polite">
+      <span className="contact__copied" aria-live="polite">
         {done ? copied : ''}
       </span>
     </button>
