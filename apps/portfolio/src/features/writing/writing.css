@@ -881,3 +881,28 @@ main.post {
     margin-bottom: var(--space-1);
   }
 }
+
+/* A row answers the pointer: its title warms to the accent and nudges right, the summary lifts to full ink. */
+.writing-row__title,
+.writing-row__summary {
+  transition:
+    color var(--duration-fast) linear,
+    transform var(--duration-base) var(--ease-out);
+}
+
+@media (hover: hover) {
+  .writing-row:hover .writing-row__title {
+    color: var(--accent);
+    transform: translateX(3px);
+  }
+
+  .writing-row:hover .writing-row__summary {
+    color: var(--ink);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .writing-row:hover .writing-row__title {
+    transform: none;
+  }
+}
