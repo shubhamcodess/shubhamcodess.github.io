@@ -60,7 +60,7 @@ export function ExperiencePage() {
   return (
     <div className="panel panel--grow">
       <Header page="experience" />
-      <main id="main" className="section container">
+      <main id="main" className="section container experience-page">
         <header className="section__header enter">
           <div>
             <h1 className="section__title">{copy.page.title}</h1>

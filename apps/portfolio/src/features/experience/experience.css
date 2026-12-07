@@ -701,3 +701,22 @@ a.honour:focus-visible {
     line-height: 0.8;
   }
 }
+
+/*
+ * The page itself reads a step smaller than the rest of the site: its type scale and spacing are tightened
+ * here, so the employer, roles and cards sit comfortably on one screen instead of filling it.
+ */
+.experience-page {
+  --text-xs: 0.6875rem;
+  --text-sm: 0.8125rem;
+  --text-md: 0.9375rem;
+  --text-lg: 1rem;
+  --text-xl: 1.1875rem;
+  --text-2xl: clamp(1.5rem, 1.1rem + 1.4vw, 2.125rem);
+  --record-name-size: clamp(2.75rem, 1.6rem + 4.5vw, 5.25rem);
+  --space-5: 1.25rem;
+  --space-6: 1.625rem;
+  --space-7: 2.25rem;
+  --space-8: 3rem;
+  font-size: 0.9375rem;
+}
