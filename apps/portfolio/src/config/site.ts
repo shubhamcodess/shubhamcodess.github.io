@@ -145,11 +145,9 @@ export const site = {
   },
   footer: {
     about: 'Cloud Full Stack Developer at IBM. Building tools for AI agents on the side.',
-    place: 'Bengaluru, India',
     work: 'Work',
     read: 'Read',
     elsewhere: 'Elsewhere',
-    colophon: 'Built with Vite and React, set in Geist.',
     top: 'Back to top',
   },
   dock: { label: 'Pages', openHint: 'all pages', sheetLabel: 'Every page', lingerMs: 3500 },
