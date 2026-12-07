@@ -54,16 +54,57 @@
   color: var(--night-ink);
 }
 
+.site-footer__col h2 {
+  display: inline-block;
+}
+
+/*
+ * The rule under each group's title: as wide as the title, in the site's night blue (the accent the dark theme
+ * and the link sweep use). It draws in from the left as the footer comes into view, rests at a third of the
+ * title, and runs the full width while its group is hovered or focused.
+ */
 .site-footer__col h2::after {
   content: '';
   position: absolute;
   left: 0;
+  right: 0;
   bottom: 0;
-  width: 1.5rem;
   height: 2px;
   border-radius: 2px;
-  /* The footer is always on the night backplate, so it takes the night blue in either theme. */
   background: #8fb4ff;
+  transform: scaleX(0.34);
+  transform-origin: left center;
+  transition: transform 420ms var(--ease-out);
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .site-footer__col h2::after {
+      animation: footer-rule-in linear both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 30%;
+    }
+  }
+}
+
+@keyframes footer-rule-in {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(0.34);
+  }
+}
+
+.site-footer__col:is(:hover, :focus-within) h2::after {
+  animation: none;
+  transform: scaleX(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-footer__col h2::after {
+    transition: none;
+  }
 }
 
 .site-footer__col ul {
