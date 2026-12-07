@@ -280,6 +280,8 @@ export const site = {
     title: 'Got an idea? Let’s ship it together.',
     lead: 'Mail gets my attention quickest.',
     mailLabel: 'Email me',
+    copyLabel: 'Copy my email address',
+    copied: 'Copied',
     email: 'prakashshubham36@gmail.com',
     findLabel: 'Find me here',
     offClock: 'About me',

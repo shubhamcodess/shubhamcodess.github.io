@@ -1,10 +1,37 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { site } from '../../config/site'
 import { hrefTo } from '../../lib/routes'
 import { Icon } from '../../ui/Icon'
 import { Reveal } from '../../ui/Reveal'
 import { Badge } from './Badge'
 import './contact.css'
+
+/** The address itself, always shown; a click copies it, for anyone without a mail app set up. */
+function CopyAddress({ email, copied, copyLabel }: { readonly email: string; readonly copied: string; readonly copyLabel: string }) {
+  const [done, setDone] = useState(false)
+  useEffect(() => {
+    if (!done) return
+    const timer = window.setTimeout(() => setDone(false), 1800)
+    return () => window.clearTimeout(timer)
+  }, [done])
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(email)
+      setDone(true)
+    } catch {
+      // Clipboard blocked: the address is on screen to select by hand.
+    }
+  }
+  return (
+    <button type="button" className="contact__address" onClick={copy} aria-label={`${copyLabel}: ${email}`}>
+      <span>{email}</span>
+      <Icon name={done ? 'check' : 'copy'} size={14} />
+      <span className="contact__copied" aria-live="polite">
+        {done ? copied : ''}
+      </span>
+    </button>
+  )
+}
 
 export function ContactSection() {
   const { contact } = site
@@ -20,15 +47,14 @@ export function ContactSection() {
             {contact.title}
           </h2>
           <p className="contact__lead">{contact.lead}</p>
-          <a className="contact__mail" href={`mailto:${contact.email}`} aria-label={`${contact.mailLabel}: ${contact.email}`}>
-            <Icon name="mail" size={18} />
-            <span className="contact__mail-label">{contact.mailLabel}</span>
-            {/* On hover or keyboard focus, the label gives way to the address itself. */}
-            <span className="contact__mail-address" aria-hidden="true">
-              {contact.email}
-            </span>
-            <Icon name="arrowUpRight" size={14} />
-          </a>
+          <div className="contact__actions">
+            <a className="contact__mail" href={`mailto:${contact.email}`}>
+              <Icon name="mail" size={18} />
+              <span>{contact.mailLabel}</span>
+              <Icon name="arrowUpRight" size={14} />
+            </a>
+            <CopyAddress email={contact.email} copied={contact.copied} copyLabel={contact.copyLabel} />
+          </div>
           <p className="eyebrow contact__find">{contact.findLabel}</p>
           <ul className="contact__list">
             {contact.links.map((link) => (

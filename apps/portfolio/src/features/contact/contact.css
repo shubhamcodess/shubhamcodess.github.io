@@ -238,24 +238,44 @@
   }
 }
 
-.contact__mail-address {
-  display: none;
+/* The button and the address beside it, on one row that wraps on narrow phones. */
+.contact__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
+  margin-top: var(--space-2);
 }
 
-.contact__mail:focus-visible .contact__mail-label {
-  display: none;
+.contact__actions .contact__mail {
+  margin-top: 0;
 }
 
-.contact__mail:focus-visible .contact__mail-address {
-  display: inline;
+.contact__address {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--target-min);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink-muted);
+  font: var(--weight-body) var(--text-sm) / 1 var(--font-mono);
+  cursor: pointer;
+  transition: color var(--duration-fast) linear;
+}
+
+.contact__address .icon {
+  opacity: 0.7;
+}
+
+.contact__copied {
+  color: var(--ink);
+  font-size: var(--text-xs);
 }
 
 @media (hover: hover) {
-  .contact__mail:hover .contact__mail-label {
-    display: none;
-  }
-
-  .contact__mail:hover .contact__mail-address {
-    display: inline;
+  .contact__address:hover {
+    color: var(--ink);
   }
 }
