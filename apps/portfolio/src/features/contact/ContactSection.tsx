@@ -22,7 +22,11 @@ export function ContactSection() {
           <p className="contact__lead">{contact.lead}</p>
           <a className="contact__mail" href={`mailto:${contact.email}`} aria-label={`${contact.mailLabel}: ${contact.email}`}>
             <Icon name="mail" size={18} />
-            <span>{contact.mailLabel}</span>
+            <span className="contact__mail-label">{contact.mailLabel}</span>
+            {/* On hover or keyboard focus, the label gives way to the address itself. */}
+            <span className="contact__mail-address" aria-hidden="true">
+              {contact.email}
+            </span>
             <Icon name="arrowUpRight" size={14} />
           </a>
           <p className="eyebrow contact__find">{contact.findLabel}</p>

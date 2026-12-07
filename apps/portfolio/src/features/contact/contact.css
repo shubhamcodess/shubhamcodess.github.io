@@ -237,3 +237,25 @@
     background: color-mix(in srgb, var(--ink) 6%, transparent);
   }
 }
+
+.contact__mail-address {
+  display: none;
+}
+
+.contact__mail:focus-visible .contact__mail-label {
+  display: none;
+}
+
+.contact__mail:focus-visible .contact__mail-address {
+  display: inline;
+}
+
+@media (hover: hover) {
+  .contact__mail:hover .contact__mail-label {
+    display: none;
+  }
+
+  .contact__mail:hover .contact__mail-address {
+    display: inline;
+  }
+}
