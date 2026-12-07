@@ -48,11 +48,12 @@ export function ContactSection() {
           <p className="contact__lead">{contact.lead}</p>
           {/* The address, in full, then the two things to do with it. */}
           <div className="contact__actions">
-            <span className="contact__address">{contact.email}</span>
-            <CopyButton email={contact.email} label={contact.copyLabel} copied={contact.copied} />
-            <a className="contact__button" href={`mailto:${contact.email}`} aria-label={contact.mailLabel}>
-              <Icon name="mail" size={15} />
+            {/* The address is the link: a click opens the mail app. The icon beside it copies it. */}
+            <a className="contact__address" href={`mailto:${contact.email}`}>
+              <span className="link-dots">{contact.email}</span>
+              <Icon name="arrowUpRight" size={14} />
             </a>
+            <CopyButton email={contact.email} label={contact.copyLabel} copied={contact.copied} />
           </div>
           <p className="eyebrow contact__find">{contact.findLabel}</p>
           <ul className="contact__list">
