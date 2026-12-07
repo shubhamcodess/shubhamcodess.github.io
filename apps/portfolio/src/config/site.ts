@@ -144,7 +144,7 @@ export const site = {
     closePicture: 'Close',
   },
   footer: {
-    about: 'Cloud Full Stack Developer at IBM. Building tools for AI agents on the side.',
+    about: 'Shipping enterprise software at IBM and open source tools for AI agents.',
     work: 'Work',
     read: 'Read',
     elsewhere: 'Elsewhere',
