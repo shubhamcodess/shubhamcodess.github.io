@@ -4,6 +4,9 @@
  * A new employer is a new object at the top of `employers`; the page stacks them as layers, newest first.
  */
 
+/** A thing made: its line, and the slug of its case study under /writing/ when there is one. */
+export type BuiltItem = string | { readonly text: string; readonly post: string }
+
 export interface Role {
   readonly title: string
   readonly from: number
@@ -12,7 +15,7 @@ export interface Role {
   /** One sentence on what the role covered. */
   readonly scope: string
   /** What was made. Three or four lines, the strongest only. */
-  readonly built: readonly string[]
+  readonly built: readonly BuiltItem[]
   /** What came of it. Three or four lines, the strongest only. */
   readonly delivered: readonly string[]
   readonly tools: readonly string[]
@@ -40,8 +43,8 @@ export const employers: readonly Employer[] = [
         scope:
           'Products from requirement to production: backend, frontend, schema and deployment. And AI agents for enterprise applications.',
         built: [
-          'A browser-based Kubernetes fleet control plane, with an MCP server and an AI assistant',
-          'A workflow platform with a visual DAG builder and live run monitoring',
+          { text: 'A browser-based Kubernetes fleet control plane, with an MCP server and an AI assistant', post: 'landskape' },
+          { text: 'A workflow platform with a visual DAG builder and live run monitoring', post: 'enterprise-workflow-orchestrator' },
         ],
         delivered: [
           'A reusable CI/CD framework, adopted across 10+ repositories',

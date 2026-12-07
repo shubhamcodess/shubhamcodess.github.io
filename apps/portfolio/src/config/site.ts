@@ -240,6 +240,7 @@ export const site = {
     labels: {
       now: 'Now',
       built: 'Built',
+      caseStudy: 'Read the case study',
       delivered: 'Delivered',
       recognition: 'Recognition',
       recognitionLead: 'Awards for the work, as distinct from certifications.',

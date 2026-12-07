@@ -6,6 +6,7 @@ import { hrefTo } from '../../lib/routes'
 import { useReducedMotion } from '../../lib/useReducedMotion'
 import { ActionLink } from '../../ui/ActionLink'
 import { Reveal } from '../../ui/Reveal'
+import { posts } from '../../lib/writing'
 import './experience.css'
 
 function HonourText({ title, when, by }: Recognition) {
@@ -103,9 +104,20 @@ export function ExperiencePage() {
                         <div>
                           <h4 className="eyebrow">{copy.labels.built}</h4>
                           <ul className="role__list">
-                            {role.built.map((item) => (
-                              <li key={item}>{item}</li>
-                            ))}
+                            {role.built.map((item) =>
+                              typeof item === 'string' ? (
+                                <li key={item}>{item}</li>
+                              ) : (
+                                <li key={item.text}>
+                                  {item.text}
+                                  {posts.some((post) => post.slug === item.post) ? (
+                                    <a className="role__case link-dots" href={`${hrefTo('writing')}${item.post}/`}>
+                                      {copy.labels.caseStudy} →
+                                    </a>
+                                  ) : null}
+                                </li>
+                              ),
+                            )}
                           </ul>
                         </div>
                         <div>

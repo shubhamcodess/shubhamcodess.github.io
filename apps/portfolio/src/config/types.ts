@@ -345,6 +345,8 @@ export interface SiteConfig {
     readonly labels: {
       readonly now: string
       readonly built: string
+      /** The link after a built item that has a case study. */
+      readonly caseStudy: string
       readonly delivered: string
       readonly recognition: string
       readonly recognitionLead: string

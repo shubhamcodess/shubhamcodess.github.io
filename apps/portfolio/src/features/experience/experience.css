@@ -720,3 +720,12 @@ a.honour:focus-visible {
   --space-8: 3rem;
   font-size: 0.9375rem;
 }
+
+/* A built item with a case study: a small link under its line, to the post. */
+.role__case {
+  display: table;
+  margin-top: var(--space-1);
+  font: var(--weight-body) var(--text-xs) / 1.6 var(--font-mono);
+  letter-spacing: 0.04em;
+  color: var(--accent);
+}

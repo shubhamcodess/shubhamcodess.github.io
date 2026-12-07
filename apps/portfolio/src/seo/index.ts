@@ -483,7 +483,7 @@ function experienceSection(depth: number): string[] {
     lines.push(`${'#'.repeat(depth)} ${employer.name}, ${employer.place} (${yearsAt(employer.from, employer.to)})`, '')
     for (const role of employer.roles) {
       lines.push(`${'#'.repeat(depth + 1)} ${role.title} (${yearsAt(role.from, role.to)})`, '', role.scope, '')
-      lines.push(`${site.experience.labels.built}:`, '', ...role.built.map((line) => `- ${line}`), '')
+      lines.push(`${site.experience.labels.built}:`, '', ...role.built.map((line) => `- ${typeof line === 'string' ? line : line.text}`), '')
       lines.push(`${site.experience.labels.delivered}:`, '', ...role.delivered.map((line) => `- ${line}`), '')
       lines.push(`Tools: ${role.tools.join(', ')}`, '')
     }
