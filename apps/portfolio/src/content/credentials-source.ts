@@ -57,6 +57,7 @@ const learn = (id: string) => `https://learn.microsoft.com/api/credentials/share
 export const extras: readonly CredentialRecord[] = [
   { title: 'Azure Developer Associate', issuer: 'Microsoft', href: learn('A9A4C4AC8AE15190'), issued: '2022-07-11', expires: '2027-07-12' },
   // Also on Credly; Microsoft Learn is the issuer's own record, so it replaces that badge.
+  { title: 'Azure AI Fundamentals', issuer: 'Microsoft', href: learn('205B19F8C6F18DA7'), issued: '2026-11-30' },
   { title: 'Azure Fundamentals', issuer: 'Microsoft', href: learn('A5AA8C0B9FDE08DF'), issued: '2021-04-07' },
   { title: 'GitHub Actions', issuer: 'GitHub', href: learn('31B22DB52FA5AE9B'), issued: '2026-07-06', expires: '2028-07-07' },
   { title: 'GitHub Copilot', issuer: 'GitHub', href: learn('BD28F1B729CDFF64'), issued: '2026-08-10', expires: '2028-08-11' },
