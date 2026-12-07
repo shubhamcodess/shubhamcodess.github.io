@@ -285,6 +285,7 @@ export const site = {
     email: 'prakashshubham36@gmail.com',
     findLabel: 'Find me here',
     offClock: 'About me',
+    offClockHint: 'Read the book',
     links: [
       { label: 'GitHub', href: 'https://github.com/shubhamcodess', icon: 'github', detail: '@shubhamcodess' },
       { label: 'LinkedIn', href: 'https://www.linkedin.com/in/shubham-prakash-dev/', icon: 'linkedin', detail: 'shubham-prakash-dev' },
