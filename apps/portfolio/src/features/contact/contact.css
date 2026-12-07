@@ -208,7 +208,8 @@
   margin-right: var(--space-1);
   color: var(--ink);
   font: var(--weight-body) var(--text-md) / 1.4 var(--font-mono);
-  letter-spacing: 0.01em;
+  /* A little air between the mono letters, so the address reads as a word, not a block. */
+  letter-spacing: 0.08em;
   overflow-wrap: anywhere;
 }
 
