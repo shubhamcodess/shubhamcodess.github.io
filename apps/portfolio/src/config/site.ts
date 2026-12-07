@@ -277,8 +277,8 @@ export const site = {
   contact: {
     id: 'contact',
     kicker: 'Contact',
-    title: 'Say hello.',
-    lead: 'Mail reaches me fastest.',
+    title: 'Got an idea? Let’s ship it together.',
+    lead: 'Tell me what you’re building. Mail reaches me fastest.',
     email: 'prakashshubham36@gmail.com',
     findLabel: 'Find me here',
     offClock: 'About me',
