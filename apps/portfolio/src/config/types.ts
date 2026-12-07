@@ -419,8 +419,6 @@ export interface SiteConfig {
     readonly findLabel: string
     /** A quiet link under the profiles to /me, for whoever wants to know the person too. */
     readonly offClock: string
-    /** The small line under About me on its button. */
-    readonly offClockHint: string
     readonly links: readonly SocialLink[]
     readonly badge: {
       readonly kind: string

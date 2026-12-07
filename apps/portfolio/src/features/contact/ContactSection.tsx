@@ -3,6 +3,7 @@ import { site } from '../../config/site'
 import { hrefTo } from '../../lib/routes'
 import { Icon } from '../../ui/Icon'
 import { Reveal } from '../../ui/Reveal'
+import { ActionLink } from '../../ui/ActionLink'
 import { Badge } from './Badge'
 import './contact.css'
 
@@ -69,19 +70,14 @@ export function ContactSection() {
             ))}
           </ul>
           {site.features.mePage ? (
-            <a className="contact__book" href={hrefTo('me')}>
-              {/* An outline book whose right page turns over on hover, the way the About book opens. */}
-              <svg className="contact__book-icon" viewBox="0 0 32 24" aria-hidden="true" focusable="false">
-                <path className="contact__book-base" d="M16 5.5C13 3.6 8.5 3 3 3.5v16c5.5-.5 10 .1 13 2 3-1.9 7.5-2.5 13-2v-16c-5.5-.5-10 .1-13 2Z" />
-                <path className="contact__book-spine" d="M16 5.5v16" />
-                <path className="contact__book-leaf" d="M16 5.5c3-1.9 7.5-2.5 13-2v16c-5.5-.5-10 .1-13 2Z" />
+            <ActionLink href={hrefTo('me')} variant="glass" icon="arrowRight" className="contact__about">
+              {/* A small outline book in the chip, its right page turning over on hover. */}
+              <svg className="contact__about-book" viewBox="0 0 32 24" aria-hidden="true" focusable="false">
+                <path d="M16 5.5C13 3.6 8.5 3 3 3.5v16c5.5-.5 10 .1 13 2 3-1.9 7.5-2.5 13-2v-16c-5.5-.5-10 .1-13 2ZM16 5.5v16" />
+                <path className="contact__about-leaf" d="M16 5.5c3-1.9 7.5-2.5 13-2v16c-5.5-.5-10 .1-13 2Z" />
               </svg>
-              <span className="contact__book-text">
-                <span className="contact__book-label">{contact.offClock}</span>
-                <span className="contact__book-hint">{contact.offClockHint}</span>
-              </span>
-              <Icon name="arrowRight" size={14} />
-            </a>
+              {contact.offClock}
+            </ActionLink>
           ) : null}
         </Reveal>
         <div className="contact__badge">

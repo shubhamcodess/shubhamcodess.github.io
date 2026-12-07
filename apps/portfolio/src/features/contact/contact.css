@@ -164,96 +164,48 @@
 }
 
 /* The quiet way to the person, under the profiles: mono, muted, an arrow that leans on hover. */
-/*
- * About me, as a small card-like button: an outline book whose right page turns over on hover (the About page
- * is a book), the label and a hint, and an arrow that slides on.
- */
-.contact__book {
+/* About me: the site's frosted chip, with a small outline book whose right page turns over on hover. */
+.contact__about {
+  margin-top: var(--space-5);
+}
+
+.contact__about > span {
   display: inline-flex;
   align-items: center;
-  gap: var(--space-3);
-  width: fit-content;
-  margin-top: var(--space-5);
-  padding: var(--space-2) var(--space-4) var(--space-2) var(--space-3);
-  border: var(--hairline) solid var(--line);
-  border-radius: var(--radius-md);
-  color: var(--ink);
-  transition:
-    border-color var(--duration-fast) linear,
-    background-color var(--duration-fast) linear;
+  gap: var(--space-2);
 }
 
-.contact__book-icon {
-  flex: none;
-  width: 2.25rem;
-  height: 1.7rem;
+.contact__about-book {
+  width: 1.3em;
+  height: 1em;
   overflow: visible;
-  perspective: 60px;
 }
 
-.contact__book-icon path {
+.contact__about-book path {
   fill: none;
   stroke: currentColor;
-  stroke-width: 1.4;
+  stroke-width: 1.6;
   stroke-linejoin: round;
-  stroke-linecap: round;
 }
 
-.contact__book-base,
-.contact__book-spine {
-  color: var(--ink-muted);
-}
-
-.contact__book-leaf {
-  fill: var(--night-surface, #000) !important;
+.contact__about-leaf {
   transform-box: view-box;
   transform-origin: 16px 12px;
-  transition: transform 700ms cubic-bezier(0.32, 0.08, 0.18, 1);
-}
-
-.contact__book-text {
-  display: grid;
-  gap: 2px;
-}
-
-.contact__book-label {
-  font-weight: var(--weight-heading);
-  font-size: var(--text-sm);
-}
-
-.contact__book-hint {
-  color: var(--ink-muted);
-  font: var(--weight-body) var(--text-xs) / 1.2 var(--font-mono);
-  letter-spacing: 0.06em;
-}
-
-.contact__book > .icon {
-  color: var(--ink-muted);
-  transition: transform var(--duration-base) var(--ease-out);
+  transition: transform 650ms cubic-bezier(0.32, 0.08, 0.18, 1);
 }
 
 @media (hover: hover) {
-  .contact__book:hover {
-    border-color: var(--ink-muted);
-    background: color-mix(in srgb, var(--ink) 5%, transparent);
-  }
-
-  .contact__book:hover .contact__book-leaf {
+  .contact__about:hover .contact__about-leaf {
     transform: rotateY(-180deg);
-  }
-
-  .contact__book:hover > .icon {
-    color: var(--ink);
-    transform: translateX(3px);
   }
 }
 
-.contact__book:focus-visible .contact__book-leaf {
+.contact__about:focus-visible .contact__about-leaf {
   transform: rotateY(-180deg);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .contact__book-leaf {
+  .contact__about-leaf {
     transition: none;
   }
 }
